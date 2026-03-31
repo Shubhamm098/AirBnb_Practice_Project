@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head') %>
+<body class="bg-gradient-to-br from-pink-50 via-white to-red-50 min-h-screen">
+     <%- include('../partials/navbar') %>
+    
+    <p class="flex text-center justify-center text-4xl font-bold text-gray-800 mt-12 mb-8">
+        <%= editing == true ? "Edit house Details" : "Enter New House Details"%>
+    </p>    
+
+    <div class="max-w-2xl mx-auto px-4 py-12 mt-10 justify-center flex sm:px-6 lg:px-8 bg-white rounded-3xl shadow-2xl border border-gray-100">
+      
+        <div class="justify-between mx-auto px-4 w-full">
+            
+            <form action="/host/<%= editing == true? 'edit-home': 'addhome'%>" method="post" class="space-y-6">
+
+                <% if(editing) { %>
+                    <input type="hidden" name="homeId" value="<%= home.id %>">
+                <% } %>
+    
+                <!-- Property Name -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="text" 
+                    name="name" 
+                    value="<%= editing ? home.name : '' %>"
+                    placeholder="Property Name (e.g., Beach Villa)" 
+                    required
+                    minlength="3">     
+
+                <!-- Address -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="text" 
+                    name="address" 
+                    value="<%= editing ? home.address : '' %>"
+                    placeholder="Address (e.g., Goa, India)" 
+                    required>
+                
+                <!-- Contact -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="tel" 
+                    name="contact" 
+                    value="<%= editing ? home.contact : '' %>"
+                    placeholder="Mobile Number (e.g., 9876543210)" 
+                    required
+                    pattern="[0-9]{10}">
+                
+                <!-- Price -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="number" 
+                    name="price" 
+                    value="<%= editing ? home.price : '' %>"
+                    placeholder="Price per Night (₹)" 
+                    required
+                    min="100">
+                
+                <!-- Google Maps Location URL -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="url" 
+                    name="location" 
+                    value="<%= editing ? home.location : '' %>"
+                    placeholder="Google Maps URL (e.g., https://maps.google.com/...)" 
+                    required>
+                
+                <!-- Rating (1-5) -->
+                <div class="space-y-2">
+                    <label class="text-gray-700 font-medium">Rating (1-5 stars)</label>
+                    <input 
+                        class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                        type="number" 
+                        name="rating" 
+                        value="<%= editing ? home.rating : 0 %>"
+                        placeholder="Rating (e.g., 4.5)" 
+                        required
+                        min="1"
+                        max="5"
+                        step="0.1">
+                </div>
+                
+                <!-- Image URL -->
+                <input 
+                    class="w-full bg-gray-50 border-2 border-gray-200 rounded-xl px-6 py-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all duration-300 font-medium" 
+                    type="url" 
+                    name="imageUrl" 
+                    value="<%= editing ? home.imageURL : '' %>"
+                    placeholder="Image URL (e.g., https://example.com/image.jpg)" 
+                    required>
+
+                <!-- ID -->
+                <% if(editing) { %>
+                    <input type="hidden" name="id" value="<%= home.homeid %>">
+                <% } %>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-red-500 to-pink-500 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-lg hover:scale-105 transition-all duration-300">
+                    <%= editing == true? 'Update': 'Submit' %>
+                </button>
+
+            </form>
+               
+        </div>
+    </div>
+</body>
+</html>
